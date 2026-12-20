@@ -21,365 +21,98 @@
   --border:#e9eee7;
   --shadow:0 5px 20px rgba(38,53,45,.055);
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  background:var(--cream);
-  color:var(--text);
+  margin:0;background:var(--cream);color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 }
-
 header{
   background:linear-gradient(135deg,#294b35,#52775a);
-  color:white;
-  padding:30px 21px 38px;
-  border-radius:0 0 28px 28px;
+  color:white;padding:30px 21px 38px;border-radius:0 0 28px 28px;
 }
-
-.header-inner,main{
-  max-width:750px;
-  margin:auto;
-}
-
-.eyebrow{
-  font-size:12px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  opacity:.75;
-  margin-bottom:9px;
-}
-
-header h1{
-  font-size:27px;
-  margin:0;
-  font-weight:700;
-}
-
-header p{
-  margin:8px 0 0;
-  color:#e0e9df;
-  font-size:14px;
-}
-
-main{
-  padding:0 16px 25px;
-  margin-top:-17px;
-}
-
+.header-inner,main{max-width:750px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:.75;margin-bottom:9px}
+header h1{font-size:27px;margin:0;font-weight:700}
+header p{margin:8px 0 0;color:#e0e9df;font-size:14px}
+main{padding:0 16px 25px;margin-top:-17px}
 .card{
-  background:var(--white);
-  border-radius:19px;
-  padding:19px;
-  margin-bottom:15px;
-  box-shadow:var(--shadow);
+  background:var(--white);border-radius:19px;padding:19px;
+  margin-bottom:15px;box-shadow:var(--shadow);
 }
-
-.section-title{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  margin:0 0 17px;
-  font-size:17px;
-  font-weight:700;
-}
-
+.section-title{display:flex;align-items:center;gap:9px;margin:0 0 17px;font-size:17px;font-weight:700}
 .section-icon{
-  width:34px;
-  height:34px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  background:var(--green-light);
-  border-radius:11px;
-  font-size:17px;
+  width:34px;height:34px;display:flex;align-items:center;
+  justify-content:center;background:var(--green-light);
+  border-radius:11px;font-size:17px;
 }
-
-.date-label{
-  font-size:12px;
-  color:var(--muted);
-  display:block;
-  margin-bottom:7px;
+.date-label{font-size:12px;color:var(--muted);display:block;margin-bottom:7px}
+input[type=date],input[type=text],input[type=number],select{
+  width:100%;padding:13px;border:1px solid var(--border);
+  border-radius:11px;background:#fbfcfa;color:var(--text);
+  font-size:15px;margin-bottom:12px;
 }
-
-input[type=date],
-input[type=text],
-input[type=number],
-select{
-  width:100%;
-  padding:13px;
-  border:1px solid var(--border);
-  border-radius:11px;
-  background:#fbfcfa;
-  color:var(--text);
-  font-size:15px;
-  margin-bottom:12px;
-}
-
-input:focus,select:focus{
-  outline:2px solid #c5d9c5;
-  border-color:var(--green);
-}
-
-.people{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:7px;
-}
-
-.person{
-  background:#f7f9f5;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:13px;
-}
-
-.person-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-}
-
-.person-name{
-  font-weight:700;
-  font-size:14px;
-}
-
-.person small{
-  display:block;
-  color:var(--muted);
-  margin-top:5px;
-  font-size:12px;
-}
-
-input[type=checkbox]{
-  width:21px;
-  height:21px;
-  accent-color:var(--green);
-  cursor:pointer;
-}
-
-.presence{
-  margin:13px 0 0;
-  color:var(--muted);
-  font-size:12px;
-}
-
-.progress-grid{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-
+input:focus,select:focus{outline:2px solid #c5d9c5;border-color:var(--green)}
+.people{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:7px}
+.person{background:#f7f9f5;border:1px solid var(--border);border-radius:14px;padding:13px}
+.person-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.person-name{font-weight:700;font-size:14px}
+.person small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+input[type=checkbox]{width:21px;height:21px;accent-color:var(--green);cursor:pointer}
+.presence{margin:13px 0 0;color:var(--muted);font-size:12px}
+.progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .progress-card{
-  background:#f8faf7;
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:15px 8px;
-  text-align:center;
+  background:#f8faf7;border:1px solid var(--border);
+  border-radius:16px;padding:15px 8px;text-align:center;
 }
-
 .progress-ring{
-  --progress:0deg;
-  width:104px;
-  height:104px;
-  border-radius:50%;
-  margin:0 auto 10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
+  --progress:0deg;width:104px;height:104px;border-radius:50%;
+  margin:0 auto 10px;display:flex;align-items:center;justify-content:center;
   background:conic-gradient(var(--green) var(--progress),#e6ece4 0deg);
   position:relative;
 }
-
 .progress-ring::before{
-  content:"";
-  position:absolute;
-  width:82px;
-  height:82px;
-  border-radius:50%;
-  background:white;
+  content:"";position:absolute;width:82px;height:82px;
+  border-radius:50%;background:white;
 }
-
-.ring-content{
-  position:relative;
-  z-index:1;
-}
-
-.ring-content strong{
-  display:block;
-  font-size:20px;
-  line-height:1.2;
-}
-
-.ring-content span{
-  font-size:10px;
-  color:var(--muted);
-}
-
-.progress-card h3{
-  margin:0;
-  font-size:14px;
-}
-
-.progress-card p{
-  color:var(--muted);
-  font-size:11px;
-  margin:5px 0 0;
-}
-
-.limit-note{
-  font-size:12px;
-  color:var(--muted);
-  margin:14px 0 0;
-  text-align:center;
-}
-
-.task-summary{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:13px;
-}
-
-.task-summary span{
-  font-size:12px;
-  color:var(--muted);
-}
-
-.task-list{
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-}
-
+.ring-content{position:relative;z-index:1}
+.ring-content strong{display:block;font-size:20px;line-height:1.2}
+.ring-content span{font-size:10px;color:var(--muted)}
+.progress-card h3{margin:0;font-size:14px}
+.progress-card p{color:var(--muted);font-size:11px;margin:5px 0 0}
+.limit-note{font-size:12px;color:var(--muted);margin:14px 0 0;text-align:center}
+.task-summary{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}
+.task-summary span{font-size:12px;color:var(--muted)}
+.task-list{display:flex;flex-direction:column;gap:9px}
 .task{
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:13px;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:#fff;
+  display:flex;align-items:center;gap:11px;padding:13px;
+  border:1px solid var(--border);border-radius:14px;background:#fff;
 }
-
-.task.done{
-  background:#f4f8f2;
-  border-color:#dce9d9;
-}
-
+.task.done{background:#f4f8f2;border-color:#dce9d9}
 .task-icon{
-  width:39px;
-  height:39px;
-  border-radius:12px;
-  background:#edf3eb;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  flex-shrink:0;
-  font-size:18px;
+  width:39px;height:39px;border-radius:12px;background:#edf3eb;
+  display:flex;justify-content:center;align-items:center;
+  flex-shrink:0;font-size:18px;
 }
-
-.task-main{
-  flex:1;
-  min-width:0;
-}
-
-.task-main strong{
-  display:block;
-  font-size:13px;
-  line-height:1.4;
-}
-
-.task.done .task-main strong{
-  text-decoration:line-through;
-  color:#829084;
-}
-
-.task-info{
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.task-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-  margin-top:7px;
-}
-
-.tag{
-  display:inline-block;
-  padding:4px 7px;
-  border-radius:7px;
-  background:#edf3eb;
-  color:#48654d;
-  font-size:10px;
-}
-
-.tag.deferred{
-  background:var(--orange-light);
-  color:#956322;
-}
-
-.task-check{
-  flex-shrink:0;
-}
-
-.status-box{
-  background:#f4f8f2;
-  border-radius:13px;
-  padding:14px;
-  font-size:13px;
-  color:#48654d;
-  line-height:1.5;
-}
-
-.status-box strong{
-  font-size:19px;
-  display:block;
-  margin-bottom:3px;
-}
-
+.task-main{flex:1;min-width:0}
+.task-main strong{display:block;font-size:13px;line-height:1.4}
+.task.done .task-main strong{text-decoration:line-through;color:#829084}
+.task-info{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.task-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.tag{display:inline-block;padding:4px 7px;border-radius:7px;background:#edf3eb;color:#48654d;font-size:10px}
+.tag.deferred{background:var(--orange-light);color:#956322}
+.task-check{flex-shrink:0}
+.status-box{background:#f4f8f2;border-radius:13px;padding:14px;font-size:13px;color:#48654d;line-height:1.5}
+.status-box strong{font-size:19px;display:block;margin-bottom:3px}
 button{
-  border:0;
-  border-radius:11px;
-  padding:13px 16px;
-  background:var(--green);
-  color:white;
-  font-size:14px;
-  font-weight:600;
-  cursor:pointer;
+  border:0;border-radius:11px;padding:13px 16px;background:var(--green);
+  color:white;font-size:14px;font-weight:600;cursor:pointer;
 }
-
 button:active{transform:scale(.98)}
-
-button.secondary{
-  background:#edf2eb;
-  color:var(--green-dark);
-}
-
+button.secondary{background:#edf2eb;color:var(--green-dark)}
 button.full{width:100%}
-
 .add-card button{margin-top:2px}
-
-.muted{
-  color:var(--muted);
-  font-size:12px;
-}
-
-footer{
-  text-align:center;
-  color:#929d92;
-  font-size:11px;
-  padding:12px 10px 28px;
-}
-
+.muted{color:var(--muted);font-size:12px}
+footer{text-align:center;color:#929d92;font-size:11px;padding:12px 10px 28px}
 @media(max-width:380px){
   .progress-ring{width:88px;height:88px}
   .progress-ring::before{width:70px;height:70px}
@@ -390,7 +123,6 @@ footer{
 </head>
 
 <body>
-
 <header>
   <div class="header-inner">
     <div class="eyebrow">Unser Zuhause</div>
@@ -400,120 +132,67 @@ footer{
 </header>
 
 <main>
-
 <section class="card">
-  <h2 class="section-title">
-    <span class="section-icon">📅</span>
-    Tagesübersicht
-  </h2>
-
+  <h2 class="section-title"><span class="section-icon">📅</span>Tagesübersicht</h2>
   <label class="date-label" for="day">Planung für diesen Tag</label>
   <input type="date" id="day">
-
   <div class="people">
     <div class="person">
-      <div class="person-top">
-        <span class="person-name">Marcel</span>
-        <input type="checkbox" id="marcel" checked>
-      </div>
+      <div class="person-top"><span class="person-name">Marcel</span><input type="checkbox" id="marcel" checked></div>
       <small>Anwesend</small>
     </div>
-
     <div class="person">
-      <div class="person-top">
-        <span class="person-name">Luca</span>
-        <input type="checkbox" id="luca" checked>
-      </div>
+      <div class="person-top"><span class="person-name">Luca</span><input type="checkbox" id="luca" checked></div>
       <small>Anwesend</small>
     </div>
   </div>
-
   <p id="presence" class="presence"></p>
 </section>
 
 <section class="card">
-  <h2 class="section-title">
-    <span class="section-icon">⏱️</span>
-    Tagesfortschritt
-  </h2>
-
+  <h2 class="section-title"><span class="section-icon">⏱️</span>Tagesfortschritt</h2>
   <div class="progress-grid">
     <div class="progress-card">
       <div class="progress-ring" id="mRing">
-        <div class="ring-content">
-          <strong id="mTime">0</strong>
-          <span>von 30 Min.</span>
-        </div>
+        <div class="ring-content"><strong id="mTime">0</strong><span>von 30 Min.</span></div>
       </div>
-      <h3>Marcel</h3>
-      <p id="mRemaining">30 Minuten frei</p>
+      <h3>Marcel</h3><p id="mRemaining">30 Minuten frei</p>
     </div>
-
     <div class="progress-card">
       <div class="progress-ring" id="lRing">
-        <div class="ring-content">
-          <strong id="lTime">0</strong>
-          <span>von 30 Min.</span>
-        </div>
+        <div class="ring-content"><strong id="lTime">0</strong><span>von 30 Min.</span></div>
       </div>
-      <h3>Luca</h3>
-      <p id="lRemaining">30 Minuten frei</p>
+      <h3>Luca</h3><p id="lRemaining">30 Minuten frei</p>
     </div>
   </div>
-
   <p class="limit-note">Maximal 30 Minuten Aufgaben pro anwesender Person.</p>
 </section>
 
 <section class="card">
-  <h2 class="section-title">
-    <span class="section-icon">🧹</span>
-    Heutige Aufgaben
-  </h2>
-
-  <div class="task-summary">
-    <span id="taskCount">Aufgabenübersicht</span>
-    <span id="doneCount">0 erledigt</span>
-  </div>
-
+  <h2 class="section-title"><span class="section-icon">🧹</span>Heutige Aufgaben</h2>
+  <div class="task-summary"><span id="taskCount">Aufgabenübersicht</span><span id="doneCount">0 erledigt</span></div>
   <div class="task-list" id="tasks"></div>
   <p id="deferred" class="muted"></p>
 </section>
 
 <section class="card add-card">
-  <h2 class="section-title">
-    <span class="section-icon">➕</span>
-    Neue Aufgabe
-  </h2>
-
+  <h2 class="section-title"><span class="section-icon">➕</span>Neue Aufgabe</h2>
   <input id="newName" type="text" placeholder="Was muss erledigt werden?">
   <input id="newTime" type="number" min="1" max="30" value="10" placeholder="Minuten">
-
   <label class="date-label" for="fixed">Zuständigkeit</label>
   <select id="fixed">
     <option value="flex">Flexible Verteilung</option>
     <option value="Marcel">Fest Marcel zuordnen</option>
     <option value="Luca">Fest Luca zuordnen</option>
   </select>
-
   <button class="full" onclick="addTask()">Aufgabe hinzufügen</button>
 </section>
 
 <section class="card">
-  <h2 class="section-title">
-    <span class="section-icon">📊</span>
-    Tagesstatus
-  </h2>
-
-  <div class="status-box" id="status">
-    <strong>0 %</strong>
-    Noch keine Aufgaben erledigt.
-  </div>
-
-  <p style="margin:14px 0 0">
-    <button class="secondary full" onclick="resetDay()">Tagesaufgaben zurücksetzen</button>
-  </p>
+  <h2 class="section-title"><span class="section-icon">📊</span>Tagesstatus</h2>
+  <div class="status-box" id="status"><strong>0 %</strong>Noch keine Aufgaben erledigt.</div>
+  <p style="margin:14px 0 0"><button class="secondary full" onclick="resetDay()">Tagesaufgaben zurücksetzen</button></p>
 </section>
-
 </main>
 
 <footer>Unser Haushalt · Marcel & Luca</footer>
@@ -524,12 +203,12 @@ const defaults=[
 {name:"Küche aufräumen",minutes:10,fixed:"flex"},
 {name:"Kühlschrank kontrollieren",minutes:5,fixed:"flex"},
 {name:"Wohnzimmer aufräumen",minutes:10,fixed:"flex"},
-{name:"Lucas Zimmer aufräumen",minutes:10,fixed:"flex"},
+{name:"Lucas Zimmer aufräumen",minutes:10,fixed:"Luca"},
 {name:"Staubsaugen (teilweise Robi)",minutes:15,fixed:"flex"},
 {name:"Flur reinigen",minutes:10,fixed:"flex"},
 {name:"Badezimmer reinigen",minutes:20,fixed:"Marcel"},
-{name:"Wäsche waschen",minutes:5,fixed:"Marcel"},
-{name:"Wäsche aufhängen",minutes:15,fixed:"Marcel"},
+{name:"Wäsche waschen",minutes:5,fixed:"Marcel",group:"laundry"},
+{name:"Wäsche aufhängen",minutes:15,fixed:"Marcel",group:"laundry"},
 {name:"Handtücher wechseln",minutes:10,fixed:"Marcel"},
 {name:"Bettwäsche wechseln",minutes:15,fixed:"Marcel"}
 ];
@@ -537,312 +216,268 @@ const defaults=[
 const $=id=>document.getElementById(id);
 let data={};
 
-function key(){
-return "haushaltsplaner-v2-"+$("day").value;
-}
-
+function key(){return "haushaltsplaner-v2-"+$("day").value}
 function load(){
-try{
-return JSON.parse(localStorage.getItem(key()));
-}catch(e){
-return null;
+  try{return JSON.parse(localStorage.getItem(key()))}catch(e){return null}
 }
-}
-
-function save(){
-localStorage.setItem(key(),JSON.stringify(data));
-}
+function save(){localStorage.setItem(key(),JSON.stringify(data))}
 
 function init(){
-const d=new Date();
-$("day").value=
-d.getFullYear()+"-"+
-String(d.getMonth()+1).padStart(2,"0")+"-"+
-String(d.getDate()).padStart(2,"0");
-loadDay();
+  const d=new Date();
+  $("day").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  loadDay();
 }
 
 function loadDay(){
-let saved=load();
+  let saved=load();
+  data=saved||{
+    marcel:true,luca:true,
+    tasks:defaults.map((t,i)=>({...t,id:i,person:"",done:false}))
+  };
 
-data=saved||{
-marcel:true,
-luca:true,
-tasks:defaults.map((t,i)=>({
-id:i,
-name:t.name,
-minutes:t.minutes,
-fixed:t.fixed,
-person:"",
-done:false
-}))
-};
+  // Aktualisieren der festen Zuständigkeiten auch bei bereits gespeicherten Tagen.
+  data.tasks.forEach(t=>{
+    if(t.name==="Lucas Zimmer aufräumen")t.fixed="Luca";
+    if(t.name==="Wäsche waschen"||t.name==="Wäsche aufhängen"){
+      t.fixed="Marcel";
+      t.group="laundry";
+    }
+  });
 
-$("marcel").checked=data.marcel;
-$("luca").checked=data.luca;
-plan();
+  $("marcel").checked=data.marcel!==false;
+  $("luca").checked=data.luca!==false;
+  plan();
 }
 
 function getPreviousWeekLoad(){
-let totals={Marcel:0,Luca:0};
-let selectedDate=new Date($("day").value+"T12:00:00");
+  let totals={Marcel:0,Luca:0};
+  let selectedDate=new Date($("day").value+"T12:00:00");
 
-for(let i=1;i<=6;i++){
-let date=new Date(selectedDate);
-date.setDate(date.getDate()-i);
-
-let dateKey=
-date.getFullYear()+"-"+
-String(date.getMonth()+1).padStart(2,"0")+"-"+
-String(date.getDate()).padStart(2,"0");
-
-try{
-let saved=JSON.parse(
-localStorage.getItem("haushaltsplaner-v2-"+dateKey)
-);
-
-if(saved&&Array.isArray(saved.tasks)){
-saved.tasks.forEach(t=>{
-if(t.person==="Marcel"){
-totals.Marcel+=Number(t.minutes)||0;
-}
-if(t.person==="Luca"){
-totals.Luca+=Number(t.minutes)||0;
-}
-});
-}
-}catch(e){}
-}
-
-return totals;
+  for(let i=1;i<=6;i++){
+    let date=new Date(selectedDate);
+    date.setDate(date.getDate()-i);
+    let dateKey=date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+    try{
+      let saved=JSON.parse(localStorage.getItem("haushaltsplaner-v2-"+dateKey));
+      if(saved&&Array.isArray(saved.tasks)){
+        saved.tasks.forEach(t=>{
+          if(t.person==="Marcel")totals.Marcel+=Number(t.minutes)||0;
+          if(t.person==="Luca")totals.Luca+=Number(t.minutes)||0;
+        });
+      }
+    }catch(e){}
+  }
+  return totals;
 }
 
 function plan(){
-data.marcel=$("marcel").checked;
-data.luca=$("luca").checked;
+  data.marcel=$("marcel").checked;
+  data.luca=$("luca").checked;
 
-let used={Marcel:0,Luca:0};
-let weekly=getPreviousWeekLoad();
+  let used={Marcel:0,Luca:0};
+  let weekly=getPreviousWeekLoad();
 
-// Bereits erledigte Aufgaben behalten ihre Zuordnung.
-data.tasks.forEach(t=>{
-if(t.done&&t.person){
-used[t.person]+=Number(t.minutes)||0;
-weekly[t.person]+=Number(t.minutes)||0;
-}
-});
+  // Erledigte Aufgaben behalten ihre bisherige Zuordnung.
+  data.tasks.forEach(t=>{
+    if(t.done&&t.person){
+      used[t.person]+=Number(t.minutes)||0;
+      weekly[t.person]+=Number(t.minutes)||0;
+    }
+  });
 
-// Offene Aufgaben neu planen.
-let open=data.tasks.filter(t=>!t.done);
-open.forEach(t=>t.person="");
+  let open=data.tasks.filter(t=>!t.done);
+  open.forEach(t=>t.person="");
 
-// Fest zugeordnete Aufgaben zuerst.
-open.filter(t=>
-t.fixed==="Marcel"||t.fixed==="Luca"
-).forEach(t=>{
-let p=t.fixed;
-let present=p==="Marcel"?data.marcel:data.luca;
+  // Feste Zuordnungen: Wäscheblock wird als Einheit eingeplant.
+  const wash=open.find(t=>t.name==="Wäsche waschen");
+  const hang=open.find(t=>t.name==="Wäsche aufhängen");
 
-if(present&&used[p]+t.minutes<=30){
-t.person=p;
-used[p]+=t.minutes;
-weekly[p]+=t.minutes;
-}
-});
+  if(wash&&hang){
+    const blockMinutes=Number(wash.minutes)+Number(hang.minutes);
+    if(data.marcel&&used.Marcel+blockMinutes<=30){
+      wash.person="Marcel";
+      hang.person="Marcel";
+      used.Marcel+=blockMinutes;
+      weekly.Marcel+=blockMinutes;
+    }
+  }
 
-// Flexible Aufgaben möglichst fair verteilen.
-let flexible=open.filter(t=>t.fixed==="flex");
+  // Weitere feste Aufgaben, einschließlich Bad, Handtücher und Bettwäsche.
+  open.filter(t=>
+    t.fixed==="Marcel"||t.fixed==="Luca"
+  ).forEach(t=>{
+    if(t.name==="Wäsche waschen"||t.name==="Wäsche aufhängen")return;
 
-let rotate=Number(
-$("day").value.replaceAll("-","")
-)%2;
+    let p=t.fixed;
+    let present=p==="Marcel"?data.marcel:data.luca;
+    let minutes=Number(t.minutes)||0;
 
-flexible.forEach(t=>{
-let available=[];
+    if(present&&used[p]+minutes<=30){
+      t.person=p;
+      used[p]+=minutes;
+      weekly[p]+=minutes;
+    }
+  });
 
-if(data.marcel&&used.Marcel+t.minutes<=30){
-available.push("Marcel");
-}
-if(data.luca&&used.Luca+t.minutes<=30){
-available.push("Luca");
-}
+  // Flexible Aufgaben möglichst gerecht verteilen.
+  let flexible=open.filter(t=>t.fixed==="flex");
+  let rotate=Number($("day").value.replaceAll("-",""))%2;
 
-if(!available.length)return;
+  flexible.forEach(t=>{
+    let available=[];
+    let minutes=Number(t.minutes)||0;
 
-available.sort((a,b)=>{
-let difference=weekly[a]-weekly[b];
+    if(data.marcel&&used.Marcel+minutes<=30)available.push("Marcel");
+    if(data.luca&&used.Luca+minutes<=30)available.push("Luca");
+    if(!available.length)return;
 
-if(difference!==0)return difference;
+    available.sort((a,b)=>{
+      let difference=weekly[a]-weekly[b];
+      if(difference!==0)return difference;
+      return a==="Marcel"?(rotate===0?-1:1):(rotate===0?1:-1);
+    });
 
-return a==="Marcel"
-?(rotate===0?-1:1)
-:(rotate===0?1:-1);
-});
+    let person=available[0];
+    t.person=person;
+    used[person]+=minutes;
+    weekly[person]+=minutes;
+  });
 
-let person=available[0];
-
-t.person=person;
-used[person]+=t.minutes;
-weekly[person]+=t.minutes;
-});
-
-save();
-render();
+  save();
+  render();
 }
 
 function taskIcon(name){
-let n=name.toLowerCase();
-
-if(n.includes("geschirr"))return "🍽️";
-if(n.includes("küche"))return "🍳";
-if(n.includes("kühlschrank"))return "🧊";
-if(n.includes("wohnzimmer"))return "🛋️";
-if(n.includes("zimmer"))return "🛏️";
-if(n.includes("staubsaugen"))return "🧹";
-if(n.includes("flur"))return "🚪";
-if(n.includes("bad")||n.includes("badezimmer"))return "🚿";
-if(n.includes("wäsche"))return "🧺";
-if(n.includes("handtücher"))return "🧻";
-if(n.includes("bettwäsche"))return "🛌";
-
-return "✓";
+  let n=name.toLowerCase();
+  if(n.includes("geschirr"))return "🍽️";
+  if(n.includes("küche"))return "🍳";
+  if(n.includes("kühlschrank"))return "🧊";
+  if(n.includes("wohnzimmer"))return "🛋️";
+  if(n.includes("zimmer"))return "🧹";
+  if(n.includes("staubsaugen"))return "🧹";
+  if(n.includes("flur"))return "🚪";
+  if(n.includes("bad")||n.includes("badezimmer"))return "🛁";
+  if(n.includes("wäsche waschen"))return "🫧";
+  if(n.includes("wäsche aufhängen"))return "👕";
+  if(n.includes("handtücher"))return "🧺";
+  if(n.includes("bettwäsche"))return "🛏️";
+  return "✓";
 }
 
 function setRing(id,minutes,present){
-let ring=$(id+"Ring");
-let value=present?Math.min(minutes,30):0;
-ring.style.setProperty("--progress",(value/30*360)+"deg");
-
-$(id+"Time").textContent=value;
-$(id+"Remaining").textContent=
-!present?"Abwesend":
-(30-value)+" Minuten frei";
+  let ring=$(id+"Ring");
+  let value=present?Math.min(minutes,30):0;
+  ring.style.setProperty("--progress",(value/30*360)+"deg");
+  $(id+"Time").textContent=value;
+  $(id+"Remaining").textContent=!present?"Abwesend":(30-value)+" Minuten frei";
 }
 
 function render(){
-$("tasks").innerHTML="";
+  $("tasks").innerHTML="";
+  let m=0,l=0,done=0,deferred=0;
 
-let m=0,l=0,done=0,deferred=0;
+  data.tasks.forEach(t=>{
+    if(t.person==="Marcel")m+=Number(t.minutes)||0;
+    if(t.person==="Luca")l+=Number(t.minutes)||0;
+    if(t.done)done++;
+    if(!t.person&&!t.done)deferred++;
 
-data.tasks.forEach(t=>{
-if(t.person==="Marcel")m+=Number(t.minutes)||0;
-if(t.person==="Luca")l+=Number(t.minutes)||0;
-if(t.done)done++;
-if(!t.person&&!t.done)deferred++;
+    let div=document.createElement("div");
+    div.className="task"+(t.done?" done":"");
 
-let div=document.createElement("div");
-div.className="task"+(t.done?" done":"");
+    let icon=document.createElement("div");
+    icon.className="task-icon";
+    icon.textContent=taskIcon(t.name);
 
-let icon=document.createElement("div");
-icon.className="task-icon";
-icon.textContent=taskIcon(t.name);
+    let left=document.createElement("div");
+    left.className="task-main";
 
-let left=document.createElement("div");
-left.className="task-main";
+    let name=document.createElement("strong");
+    name.textContent=t.name;
 
-let name=document.createElement("strong");
-name.textContent=t.name;
+    let info=document.createElement("span");
+    info.className="task-info";
+    info.textContent=t.minutes+" Minuten · "+(t.person||"Wird verschoben");
 
-let info=document.createElement("span");
-info.className="task-info";
-info.textContent=
-t.minutes+" Minuten · "+
-(t.person||"Wird verschoben");
+    let tags=document.createElement("div");
+    tags.className="task-tags";
 
-let tags=document.createElement("div");
-tags.className="task-tags";
+    let tag=document.createElement("span");
+    tag.className="tag";
+    tag.textContent=t.fixed==="Marcel"?"Fest Marcel":t.fixed==="Luca"?"Fest Luca":"Flexible Verteilung";
+    tags.append(tag);
 
-let tag=document.createElement("span");
-tag.className="tag";
-tag.textContent=
-t.fixed==="Marcel"?"Fest Marcel":
-t.fixed==="Luca"?"Fest Luca":
-"Flexible Verteilung";
-tags.append(tag);
+    if(t.group==="laundry"){
+      let groupTag=document.createElement("span");
+      groupTag.className="tag";
+      groupTag.textContent="Gemeinsamer Wäscheblock";
+      tags.append(groupTag);
+    }
 
-if(!t.person&&!t.done){
-let deferredTag=document.createElement("span");
-deferredTag.className="tag deferred";
-deferredTag.textContent="Wird verschoben";
-tags.append(deferredTag);
-}
+    if(!t.person&&!t.done){
+      let deferredTag=document.createElement("span");
+      deferredTag.className="tag deferred";
+      deferredTag.textContent="Wird verschoben";
+      tags.append(deferredTag);
+    }
 
-left.append(name,info,tags);
+    left.append(name,info,tags);
 
-let check=document.createElement("input");
-check.type="checkbox";
-check.className="task-check";
-check.checked=t.done;
-check.disabled=!t.person&&!t.done;
+    let check=document.createElement("input");
+    check.type="checkbox";
+    check.className="task-check";
+    check.checked=t.done;
+    check.disabled=!t.person&&!t.done;
+    check.onchange=()=>{
+      t.done=check.checked;
+      plan();
+    };
 
-check.onchange=()=>{
-t.done=check.checked;
-plan();
-};
+    div.append(icon,left,check);
+    $("tasks").append(div);
+  });
 
-div.append(icon,left,check);
-$("tasks").append(div);
-});
+  setRing("m",m,data.marcel);
+  setRing("l",l,data.luca);
 
-setRing("m",m,data.marcel);
-setRing("l",l,data.luca);
+  let absent=[];
+  if(!data.marcel)absent.push("Marcel");
+  if(!data.luca)absent.push("Luca");
 
-let absent=[];
-if(!data.marcel)absent.push("Marcel");
-if(!data.luca)absent.push("Luca");
+  $("presence").textContent=absent.length===2?
+    "Beide sind abwesend. Es werden keine Aufgaben verteilt.":
+    absent.length===1?
+    absent[0]+" ist abwesend. Die Planung wurde angepasst.":
+    "Beide sind heute anwesend.";
 
-$("presence").textContent=
-absent.length===2?
-"Beide sind abwesend. Es werden keine Aufgaben verteilt.":
-absent.length===1?
-absent[0]+" ist abwesend. Die Planung wurde angepasst.":
-"Beide sind heute anwesend.";
+  $("taskCount").textContent=data.tasks.length+" Aufgaben insgesamt";
+  $("doneCount").textContent=done+" erledigt";
+  $("deferred").textContent=deferred?
+    deferred+" Aufgabe(n) können heute nicht eingeplant werden.":
+    "Alle Aufgaben sind eingeplant.";
 
-$("taskCount").textContent=
-data.tasks.length+" Aufgaben insgesamt";
-
-$("doneCount").textContent=
-done+" erledigt";
-
-$("deferred").textContent=deferred?
-deferred+" Aufgabe(n) können heute nicht eingeplant werden und werden verschoben.":
-"Alle Aufgaben sind eingeplant.";
-
-let percent=data.tasks.length?
-Math.round(done/data.tasks.length*100):0;
-
-$("status").innerHTML=
-"<strong>"+percent+" %</strong>"+
-done+" von "+data.tasks.length+" Aufgaben erledigt.";
+  let percent=data.tasks.length?Math.round(done/data.tasks.length*100):0;
+  $("status").innerHTML="<strong>"+percent+" %</strong>"+done+" von "+data.tasks.length+" Aufgaben erledigt.";
 }
 
 function addTask(){
-let name=$("newName").value.trim();
-let minutes=Number($("newTime").value);
-
-if(!name||minutes<1||minutes>30){
-alert("Bitte einen Namen und 1 bis 30 Minuten eingeben.");
-return;
-}
-
-data.tasks.push({
-id:Date.now(),
-name,
-minutes,
-fixed:$("fixed").value,
-person:"",
-done:false
-});
-
-$("newName").value="";
-plan();
+  let name=$("newName").value.trim();
+  let minutes=Number($("newTime").value);
+  if(!name||minutes<1||minutes>30){
+    alert("Bitte einen Namen und 1 bis 30 Minuten eingeben.");
+    return;
+  }
+  data.tasks.push({
+    id:Date.now(),name,minutes,fixed:$("fixed").value,person:"",done:false
+  });
+  $("newName").value="";
+  plan();
 }
 
 function resetDay(){
-if(!confirm("Alle Tagesaufgaben zurücksetzen?"))return;
-
-data.tasks.forEach(t=>t.done=false);
-plan();
+  if(!confirm("Alle Tagesaufgaben zurücksetzen?"))return;
+  data.tasks.forEach(t=>t.done=false);
+  plan();
 }
 
 $("day").addEventListener("change",loadDay);
@@ -851,6 +486,5 @@ $("luca").addEventListener("change",plan);
 
 init();
 </script>
-
 </body>
 </html>
