@@ -4,92 +4,516 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#263b32">
+<meta name="theme-color" content="#eaf0e8">
 <title>Unser Haushaltsplaner</title>
+
 <style>
+:root{
+  --green:#456b50;
+  --green-dark:#294b35;
+  --green-light:#e7f0e5;
+  --cream:#f4f6f0;
+  --white:#ffffff;
+  --text:#26352d;
+  --muted:#7b887e;
+  --orange:#b77b35;
+  --orange-light:#fbf0df;
+  --border:#e9eee7;
+  --shadow:0 5px 20px rgba(38,53,45,.055);
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:#f2f5f1;color:#26352d;font-family:Arial,sans-serif}
-header{background:#263b32;color:white;padding:25px 20px}
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;color:#d4dfd6}
-main{max-width:750px;margin:auto;padding:16px}
-.card{background:white;border-radius:15px;padding:17px;margin-bottom:15px;box-shadow:0 2px 9px #0000000c}
-h2{font-size:18px;margin:0 0 15px}
-.person{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
-input[type=checkbox]{width:22px;height:22px;accent-color:#426b50}
-input[type=date],input[type=text],input[type=number]{padding:12px;border:1px solid #ccd5ce;border-radius:8px;width:100%;margin-bottom:12px;font-size:16px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.stat{background:#edf3ed;padding:13px;border-radius:10px}
-.stat strong{font-size:23px;display:block;margin:6px 0}
-button{border:0;border-radius:9px;padding:12px 15px;background:#426b50;color:white;font-size:15px}
-button.secondary{background:#e8eee8;color:#263b32}
-.task{padding:13px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.task small{display:block;color:#718078;margin-top:5px}
-.task.done strong{text-decoration:line-through;opacity:.5}
-.tag{font-size:11px;background:#edf3ed;padding:5px 8px;border-radius:8px;display:inline-block;margin-top:5px}
-.addrow{display:flex;gap:8px}
-.addrow input{min-width:0}
-.muted{color:#718078;font-size:13px}
-.warning{color:#9a6722}
-footer{text-align:center;color:#87918a;font-size:12px;padding:20px}
+
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+
+header{
+  background:linear-gradient(135deg,#294b35,#52775a);
+  color:white;
+  padding:30px 21px 38px;
+  border-radius:0 0 28px 28px;
+}
+
+.header-inner,main{
+  max-width:750px;
+  margin:auto;
+}
+
+.eyebrow{
+  font-size:12px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  opacity:.75;
+  margin-bottom:9px;
+}
+
+header h1{
+  font-size:27px;
+  margin:0;
+  font-weight:700;
+}
+
+header p{
+  margin:8px 0 0;
+  color:#e0e9df;
+  font-size:14px;
+}
+
+main{
+  padding:0 16px 25px;
+  margin-top:-17px;
+}
+
+.card{
+  background:var(--white);
+  border-radius:19px;
+  padding:19px;
+  margin-bottom:15px;
+  box-shadow:var(--shadow);
+}
+
+.section-title{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0 0 17px;
+  font-size:17px;
+  font-weight:700;
+}
+
+.section-icon{
+  width:34px;
+  height:34px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--green-light);
+  border-radius:11px;
+  font-size:17px;
+}
+
+.date-label{
+  font-size:12px;
+  color:var(--muted);
+  display:block;
+  margin-bottom:7px;
+}
+
+input[type=date],
+input[type=text],
+input[type=number],
+select{
+  width:100%;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:11px;
+  background:#fbfcfa;
+  color:var(--text);
+  font-size:15px;
+  margin-bottom:12px;
+}
+
+input:focus,select:focus{
+  outline:2px solid #c5d9c5;
+  border-color:var(--green);
+}
+
+.people{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:7px;
+}
+
+.person{
+  background:#f7f9f5;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:13px;
+}
+
+.person-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+
+.person-name{
+  font-weight:700;
+  font-size:14px;
+}
+
+.person small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:12px;
+}
+
+input[type=checkbox]{
+  width:21px;
+  height:21px;
+  accent-color:var(--green);
+  cursor:pointer;
+}
+
+.presence{
+  margin:13px 0 0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.progress-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.progress-card{
+  background:#f8faf7;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:15px 8px;
+  text-align:center;
+}
+
+.progress-ring{
+  --progress:0deg;
+  width:104px;
+  height:104px;
+  border-radius:50%;
+  margin:0 auto 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:conic-gradient(var(--green) var(--progress),#e6ece4 0deg);
+  position:relative;
+}
+
+.progress-ring::before{
+  content:"";
+  position:absolute;
+  width:82px;
+  height:82px;
+  border-radius:50%;
+  background:white;
+}
+
+.ring-content{
+  position:relative;
+  z-index:1;
+}
+
+.ring-content strong{
+  display:block;
+  font-size:20px;
+  line-height:1.2;
+}
+
+.ring-content span{
+  font-size:10px;
+  color:var(--muted);
+}
+
+.progress-card h3{
+  margin:0;
+  font-size:14px;
+}
+
+.progress-card p{
+  color:var(--muted);
+  font-size:11px;
+  margin:5px 0 0;
+}
+
+.limit-note{
+  font-size:12px;
+  color:var(--muted);
+  margin:14px 0 0;
+  text-align:center;
+}
+
+.task-summary{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+}
+
+.task-summary span{
+  font-size:12px;
+  color:var(--muted);
+}
+
+.task-list{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.task{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:#fff;
+}
+
+.task.done{
+  background:#f4f8f2;
+  border-color:#dce9d9;
+}
+
+.task-icon{
+  width:39px;
+  height:39px;
+  border-radius:12px;
+  background:#edf3eb;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-shrink:0;
+  font-size:18px;
+}
+
+.task-main{
+  flex:1;
+  min-width:0;
+}
+
+.task-main strong{
+  display:block;
+  font-size:13px;
+  line-height:1.4;
+}
+
+.task.done .task-main strong{
+  text-decoration:line-through;
+  color:#829084;
+}
+
+.task-info{
+  display:block;
+  font-size:11px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.task-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:7px;
+}
+
+.tag{
+  display:inline-block;
+  padding:4px 7px;
+  border-radius:7px;
+  background:#edf3eb;
+  color:#48654d;
+  font-size:10px;
+}
+
+.tag.deferred{
+  background:var(--orange-light);
+  color:#956322;
+}
+
+.task-check{
+  flex-shrink:0;
+}
+
+.status-box{
+  background:#f4f8f2;
+  border-radius:13px;
+  padding:14px;
+  font-size:13px;
+  color:#48654d;
+  line-height:1.5;
+}
+
+.status-box strong{
+  font-size:19px;
+  display:block;
+  margin-bottom:3px;
+}
+
+button{
+  border:0;
+  border-radius:11px;
+  padding:13px 16px;
+  background:var(--green);
+  color:white;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:active{transform:scale(.98)}
+
+button.secondary{
+  background:#edf2eb;
+  color:var(--green-dark);
+}
+
+button.full{width:100%}
+
+.add-card button{margin-top:2px}
+
+.muted{
+  color:var(--muted);
+  font-size:12px;
+}
+
+footer{
+  text-align:center;
+  color:#929d92;
+  font-size:11px;
+  padding:12px 10px 28px;
+}
+
+@media(max-width:380px){
+  .progress-ring{width:88px;height:88px}
+  .progress-ring::before{width:70px;height:70px}
+  .ring-content strong{font-size:17px}
+  .card{padding:15px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
-<h1>🏡 Unser Haushaltsplaner</h1>
-<p>Gemeinsam schaffen wir Ordnung.</p>
+  <div class="header-inner">
+    <div class="eyebrow">Unser Zuhause</div>
+    <h1>🏡 Haushaltsplaner</h1>
+    <p>Gemeinsam schaffen wir Ordnung.</p>
+  </div>
 </header>
 
 <main>
-<section class="card">
-<h2>📅 Tagesübersicht</h2>
-<label for="day">Datum</label>
-<input type="date" id="day">
 
-<div class="person">
-<div><strong>Marcel</strong><br><small>Anwesenheit</small></div>
-<input type="checkbox" id="marcel" checked>
-</div>
-<div class="person">
-<div><strong>Luca</strong><br><small>Anwesenheit</small></div>
-<input type="checkbox" id="luca" checked>
-</div>
-<p id="presence" class="muted"></p>
+<section class="card">
+  <h2 class="section-title">
+    <span class="section-icon">📅</span>
+    Tagesübersicht
+  </h2>
+
+  <label class="date-label" for="day">Planung für diesen Tag</label>
+  <input type="date" id="day">
+
+  <div class="people">
+    <div class="person">
+      <div class="person-top">
+        <span class="person-name">Marcel</span>
+        <input type="checkbox" id="marcel" checked>
+      </div>
+      <small>Anwesend</small>
+    </div>
+
+    <div class="person">
+      <div class="person-top">
+        <span class="person-name">Luca</span>
+        <input type="checkbox" id="luca" checked>
+      </div>
+      <small>Anwesend</small>
+    </div>
+  </div>
+
+  <p id="presence" class="presence"></p>
 </section>
 
 <section class="card">
-<h2>⏱️ Arbeitszeit heute</h2>
-<div class="stats">
-<div class="stat">Marcel<strong id="mTime">0 / 30</strong><small>Minuten</small></div>
-<div class="stat">Luca<strong id="lTime">0 / 30</strong><small>Minuten</small></div>
-</div>
-<p class="muted">Maximal 30 Minuten pro anwesender Person.</p>
+  <h2 class="section-title">
+    <span class="section-icon">⏱️</span>
+    Tagesfortschritt
+  </h2>
+
+  <div class="progress-grid">
+    <div class="progress-card">
+      <div class="progress-ring" id="mRing">
+        <div class="ring-content">
+          <strong id="mTime">0</strong>
+          <span>von 30 Min.</span>
+        </div>
+      </div>
+      <h3>Marcel</h3>
+      <p id="mRemaining">30 Minuten frei</p>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-ring" id="lRing">
+        <div class="ring-content">
+          <strong id="lTime">0</strong>
+          <span>von 30 Min.</span>
+        </div>
+      </div>
+      <h3>Luca</h3>
+      <p id="lRemaining">30 Minuten frei</p>
+    </div>
+  </div>
+
+  <p class="limit-note">Maximal 30 Minuten Aufgaben pro anwesender Person.</p>
 </section>
 
 <section class="card">
-<h2>🧹 Heutige Aufgaben</h2>
-<div id="tasks"></div>
-<p id="deferred" class="muted"></p>
+  <h2 class="section-title">
+    <span class="section-icon">🧹</span>
+    Heutige Aufgaben
+  </h2>
+
+  <div class="task-summary">
+    <span id="taskCount">Aufgabenübersicht</span>
+    <span id="doneCount">0 erledigt</span>
+  </div>
+
+  <div class="task-list" id="tasks"></div>
+  <p id="deferred" class="muted"></p>
+</section>
+
+<section class="card add-card">
+  <h2 class="section-title">
+    <span class="section-icon">➕</span>
+    Neue Aufgabe
+  </h2>
+
+  <input id="newName" type="text" placeholder="Was muss erledigt werden?">
+  <input id="newTime" type="number" min="1" max="30" value="10" placeholder="Minuten">
+
+  <label class="date-label" for="fixed">Zuständigkeit</label>
+  <select id="fixed">
+    <option value="flex">Flexible Verteilung</option>
+    <option value="Marcel">Fest Marcel zuordnen</option>
+    <option value="Luca">Fest Luca zuordnen</option>
+  </select>
+
+  <button class="full" onclick="addTask()">Aufgabe hinzufügen</button>
 </section>
 
 <section class="card">
-<h2>➕ Aufgabe hinzufügen</h2>
-<input id="newName" type="text" placeholder="Aufgabenname">
-<input id="newTime" type="number" min="1" max="30" value="10" placeholder="Minuten">
-<label for="fixed">Zuständigkeit</label>
-<select id="fixed" style="width:100%;padding:12px;border:1px solid #ccd5ce;border-radius:8px;margin-bottom:12px">
-<option value="flex">Flexible Verteilung</option>
-<option value="Marcel">Fest Marcel zuordnen</option>
-<option value="Luca">Fest Luca zuordnen</option>
-</select>
-<button onclick="addTask()">Aufgabe hinzufügen</button>
+  <h2 class="section-title">
+    <span class="section-icon">📊</span>
+    Tagesstatus
+  </h2>
+
+  <div class="status-box" id="status">
+    <strong>0 %</strong>
+    Noch keine Aufgaben erledigt.
+  </div>
+
+  <p style="margin:14px 0 0">
+    <button class="secondary full" onclick="resetDay()">Tagesaufgaben zurücksetzen</button>
+  </p>
 </section>
 
-<section class="card">
-<h2>📊 Tagesstatus</h2>
-<p id="status">Noch keine Aufgaben erledigt.</p>
-<button class="secondary" onclick="resetDay()">Tagesaufgaben zurücksetzen</button>
-</section>
 </main>
 
 <footer>Unser Haushalt · Marcel & Luca</footer>
@@ -113,11 +537,16 @@ const defaults=[
 const $=id=>document.getElementById(id);
 let data={};
 
-function key(){return "haushaltsplaner-v2-"+$("day").value}
+function key(){
+return "haushaltsplaner-v2-"+$("day").value;
+}
 
 function load(){
-try{return JSON.parse(localStorage.getItem(key()))}
-catch(e){return null}
+try{
+return JSON.parse(localStorage.getItem(key()));
+}catch(e){
+return null;
+}
 }
 
 function save(){
@@ -126,23 +555,66 @@ localStorage.setItem(key(),JSON.stringify(data));
 
 function init(){
 const d=new Date();
-$("day").value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+$("day").value=
+d.getFullYear()+"-"+
+String(d.getMonth()+1).padStart(2,"0")+"-"+
+String(d.getDate()).padStart(2,"0");
 loadDay();
 }
 
 function loadDay(){
 let saved=load();
+
 data=saved||{
 marcel:true,
 luca:true,
 tasks:defaults.map((t,i)=>({
-id:i,name:t.name,minutes:t.minutes,
-fixed:t.fixed,person:"",done:false
+id:i,
+name:t.name,
+minutes:t.minutes,
+fixed:t.fixed,
+person:"",
+done:false
 }))
 };
+
 $("marcel").checked=data.marcel;
 $("luca").checked=data.luca;
 plan();
+}
+
+function getPreviousWeekLoad(){
+let totals={Marcel:0,Luca:0};
+let selectedDate=new Date($("day").value+"T12:00:00");
+
+for(let i=1;i<=6;i++){
+let date=new Date(selectedDate);
+date.setDate(date.getDate()-i);
+
+let dateKey=
+date.getFullYear()+"-"+
+String(date.getMonth()+1).padStart(2,"0")+"-"+
+String(date.getDate()).padStart(2,"0");
+
+try{
+let saved=JSON.parse(
+localStorage.getItem("haushaltsplaner-v2-"+dateKey)
+);
+
+if(saved&&Array.isArray(saved.tasks)){
+saved.tasks.forEach(t=>{
+if(t.person==="Marcel"){
+totals.Marcel+=Number(t.minutes)||0;
+}
+if(t.person==="Luca"){
+totals.Luca+=Number(t.minutes)||0;
+}
+});
+}
+}catch(e){}
+}
+
+return totals;
 }
 
 function plan(){
@@ -150,136 +622,225 @@ data.marcel=$("marcel").checked;
 data.luca=$("luca").checked;
 
 let used={Marcel:0,Luca:0};
-let deferred=0;
+let weekly=getPreviousWeekLoad();
 
-// Erledigte Aufgaben behalten ihre bisherige Zuordnung.
+// Bereits erledigte Aufgaben behalten ihre Zuordnung.
 data.tasks.forEach(t=>{
 if(t.done&&t.person){
-used[t.person]+=t.minutes;
+used[t.person]+=Number(t.minutes)||0;
+weekly[t.person]+=Number(t.minutes)||0;
 }
 });
 
-// Noch offene Aufgaben neu einteilen.
+// Offene Aufgaben neu planen.
 let open=data.tasks.filter(t=>!t.done);
 open.forEach(t=>t.person="");
 
-// Fest zugeordnete Aufgaben zuerst planen.
-open.filter(t=>t.fixed==="Marcel"||t.fixed==="Luca")
-.forEach(t=>{
+// Fest zugeordnete Aufgaben zuerst.
+open.filter(t=>
+t.fixed==="Marcel"||t.fixed==="Luca"
+).forEach(t=>{
 let p=t.fixed;
-if((p==="Marcel"?data.marcel:data.luca)&&used[p]+t.minutes<=30){
+let present=p==="Marcel"?data.marcel:data.luca;
+
+if(present&&used[p]+t.minutes<=30){
 t.person=p;
 used[p]+=t.minutes;
-}else{
-deferred++;
+weekly[p]+=t.minutes;
 }
 });
 
-// Flexible Aufgaben möglichst gleichmäßig verteilen.
+// Flexible Aufgaben möglichst fair verteilen.
 let flexible=open.filter(t=>t.fixed==="flex");
-let rotate=Number($("day").value.replaceAll("-",""))%2;
+
+let rotate=Number(
+$("day").value.replaceAll("-","")
+)%2;
 
 flexible.forEach(t=>{
 let available=[];
-if(data.marcel&&used.Marcel+t.minutes<=30)available.push("Marcel");
-if(data.luca&&used.Luca+t.minutes<=30)available.push("Luca");
 
-if(!available.length){
-deferred++;
-return;
+if(data.marcel&&used.Marcel+t.minutes<=30){
+available.push("Marcel");
+}
+if(data.luca&&used.Luca+t.minutes<=30){
+available.push("Luca");
 }
 
+if(!available.length)return;
+
 available.sort((a,b)=>{
-let difference=used[a]-used[b];
+let difference=weekly[a]-weekly[b];
+
 if(difference!==0)return difference;
-return a==="Marcel"?(rotate===0?-1:1):(rotate===0?1:-1);
+
+return a==="Marcel"
+?(rotate===0?-1:1)
+:(rotate===0?1:-1);
 });
 
-t.person=available[0];
-used[t.person]+=t.minutes;
+let person=available[0];
+
+t.person=person;
+used[person]+=t.minutes;
+weekly[person]+=t.minutes;
 });
 
 save();
 render();
 }
 
+function taskIcon(name){
+let n=name.toLowerCase();
+
+if(n.includes("geschirr"))return "🍽️";
+if(n.includes("küche"))return "🍳";
+if(n.includes("kühlschrank"))return "🧊";
+if(n.includes("wohnzimmer"))return "🛋️";
+if(n.includes("zimmer"))return "🛏️";
+if(n.includes("staubsaugen"))return "🧹";
+if(n.includes("flur"))return "🚪";
+if(n.includes("bad")||n.includes("badezimmer"))return "🚿";
+if(n.includes("wäsche"))return "🧺";
+if(n.includes("handtücher"))return "🧻";
+if(n.includes("bettwäsche"))return "🛌";
+
+return "✓";
+}
+
+function setRing(id,minutes,present){
+let ring=$(id+"Ring");
+let value=present?Math.min(minutes,30):0;
+ring.style.setProperty("--progress",(value/30*360)+"deg");
+
+$(id+"Time").textContent=value;
+$(id+"Remaining").textContent=
+!present?"Abwesend":
+(30-value)+" Minuten frei";
+}
+
 function render(){
 $("tasks").innerHTML="";
+
 let m=0,l=0,done=0,deferred=0;
 
 data.tasks.forEach(t=>{
-if(t.person==="Marcel")m+=t.minutes;
-if(t.person==="Luca")l+=t.minutes;
+if(t.person==="Marcel")m+=Number(t.minutes)||0;
+if(t.person==="Luca")l+=Number(t.minutes)||0;
 if(t.done)done++;
 if(!t.person&&!t.done)deferred++;
 
 let div=document.createElement("div");
 div.className="task"+(t.done?" done":"");
 
+let icon=document.createElement("div");
+icon.className="task-icon";
+icon.textContent=taskIcon(t.name);
+
 let left=document.createElement("div");
+left.className="task-main";
+
 let name=document.createElement("strong");
 name.textContent=t.name;
 
-let info=document.createElement("small");
-info.textContent=t.minutes+" Minuten · "+(t.person||"Wird verschoben");
+let info=document.createElement("span");
+info.className="task-info";
+info.textContent=
+t.minutes+" Minuten · "+
+(t.person||"Wird verschoben");
+
+let tags=document.createElement("div");
+tags.className="task-tags";
 
 let tag=document.createElement("span");
 tag.className="tag";
-tag.textContent=t.fixed==="Marcel"?"Fest Marcel":t.fixed==="Luca"?"Fest Luca":"Flexible Verteilung";
+tag.textContent=
+t.fixed==="Marcel"?"Fest Marcel":
+t.fixed==="Luca"?"Fest Luca":
+"Flexible Verteilung";
+tags.append(tag);
 
-left.append(name,document.createElement("br"),info,tag);
+if(!t.person&&!t.done){
+let deferredTag=document.createElement("span");
+deferredTag.className="tag deferred";
+deferredTag.textContent="Wird verschoben";
+tags.append(deferredTag);
+}
+
+left.append(name,info,tags);
 
 let check=document.createElement("input");
 check.type="checkbox";
+check.className="task-check";
 check.checked=t.done;
 check.disabled=!t.person&&!t.done;
+
 check.onchange=()=>{
 t.done=check.checked;
 plan();
 };
 
-div.append(left,check);
+div.append(icon,left,check);
 $("tasks").append(div);
 });
 
-$("mTime").textContent=m+" / 30";
-$("lTime").textContent=l+" / 30";
+setRing("m",m,data.marcel);
+setRing("l",l,data.luca);
 
 let absent=[];
 if(!data.marcel)absent.push("Marcel");
 if(!data.luca)absent.push("Luca");
 
-$("presence").textContent=absent.length===2?
+$("presence").textContent=
+absent.length===2?
 "Beide sind abwesend. Es werden keine Aufgaben verteilt.":
 absent.length===1?
 absent[0]+" ist abwesend. Die Planung wurde angepasst.":
-"Beide sind anwesend.";
+"Beide sind heute anwesend.";
+
+$("taskCount").textContent=
+data.tasks.length+" Aufgaben insgesamt";
+
+$("doneCount").textContent=
+done+" erledigt";
 
 $("deferred").textContent=deferred?
-deferred+" Aufgabe(n) können heute nicht eingeplant werden.":
+deferred+" Aufgabe(n) können heute nicht eingeplant werden und werden verschoben.":
 "Alle Aufgaben sind eingeplant.";
 
-$("status").textContent=done+" von "+data.tasks.length+" Aufgaben erledigt.";
+let percent=data.tasks.length?
+Math.round(done/data.tasks.length*100):0;
+
+$("status").innerHTML=
+"<strong>"+percent+" %</strong>"+
+done+" von "+data.tasks.length+" Aufgaben erledigt.";
 }
 
 function addTask(){
 let name=$("newName").value.trim();
 let minutes=Number($("newTime").value);
+
 if(!name||minutes<1||minutes>30){
 alert("Bitte einen Namen und 1 bis 30 Minuten eingeben.");
 return;
 }
+
 data.tasks.push({
-id:Date.now(),name,minutes,
+id:Date.now(),
+name,
+minutes,
 fixed:$("fixed").value,
-person:"",done:false
+person:"",
+done:false
 });
+
 $("newName").value="";
 plan();
 }
 
 function resetDay(){
 if(!confirm("Alle Tagesaufgaben zurücksetzen?"))return;
+
 data.tasks.forEach(t=>t.done=false);
 plan();
 }
@@ -287,7 +848,9 @@ plan();
 $("day").addEventListener("change",loadDay);
 $("marcel").addEventListener("change",plan);
 $("luca").addEventListener("change",plan);
+
 init();
 </script>
+
 </body>
 </html>
